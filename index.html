@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Joy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: radial-gradient(circle at center, #0f0f14, #050508);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: sans-serif;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 200, 220, 0.12);
+  filter: blur(120px);
+  animation: float 10s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%   { transform: translate(-40px, -20px); }
+  50%  { transform: translate(40px, 20px); }
+  100% { transform: translate(-40px, -20px); }
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f5e9f0;
+  font-size: 1.4rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  z-index: 10;
+}
+
+#text {
+  color: #f5e9f0;
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  text-align: center;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+  padding: 1rem;
+  z-index: 2;
+}
+
+/* closing fade */
+#fadeout {
+  position: absolute;
+  inset: 0;
+  background: #050508;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 6s ease;
+  z-index: 5;
+}
+</style>
+</head>
+
+<body>
+
+<div id="overlay">Tap to begin</div>
+<div id="text"></div>
+<div id="fadeout"></div>
+
+<!-- Background Music -->
+<audio id="bgm" loop>
+  <source src="Ruth B - Dandelions - Slowed Piano Karaoke  Instrumental Cover with Lyrics_1765840138874.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const slides = [
+  "Hello, Rencyl",
+  "I don’t want to wait for another December<br>to tell you the truth that lives quietly in my heart.",
+  "This is my quiet, yet profound way<br>of finally saying thank you.",
+  "You have been a true<br>and undeniable blessing in my life.",
+  "You are beautiful, yes,<br>but what shines brighter<br>is your genuinely good and loving heart.",
+  "I thank the Lord for the chance<br>to meet someone like you.",
+  "And know this:<br>I will always admire you,<br>quietly, but with all the depth of my being.",
+  "May God bless you abundantly<br>in all that you do, Engr!",
+  "<em>Joy of the soul,<br>heartbeats under affection</em>",
+  "I hope you will like<br>my simple present.",
+  "God bless you always."
+];
+
+let index = 0;
+const textEl = document.getElementById("text");
+const overlay = document.getElementById("overlay");
+const bgm = document.getElementById("bgm");
+const fadeout = document.getElementById("fadeout");
+
+const SLIDE_DURATION = 5200; // slower pacing
+
+function showSlide() {
+  textEl.style.opacity = 0;
+
+  setTimeout(() => {
+    textEl.innerHTML = slides[index];
+    textEl.style.opacity = 1;
+
+    // final slide logic
+    if (index === slides.length - 1) {
+      fadeMusic();
+      setTimeout(() => fadeout.style.opacity = 1, 9000);
+      return;
+    }
+
+    index++;
+    setTimeout(showSlide, SLIDE_DURATION);
+  }, 1600);
+}
+
+function fadeMusic() {
+  let vol = bgm.volume;
+  const fade = setInterval(() => {
+    vol -= 0.02;
+    if (vol <= 0) {
+      bgm.volume = 0;
+      clearInterval(fade);
+    } else {
+      bgm.volume = vol;
+    }
+  }, 300);
+}
+
+overlay.addEventListener("click", () => {
+  overlay.style.display = "none";
+  bgm.volume = 0.6;
+  bgm.play();
+  showSlide();
+});
+</script>
+
+</body>
+</html>
